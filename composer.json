@@ -16,8 +16,8 @@
     },
     "require": {
         "openemr/oe-module-installer-plugin": "^0.1.5",
-        "php": ">= 8.4",
-        "symfony/event-dispatcher": "^8.1.5",
+        "php": ">= 8.3",
+        "symfony/event-dispatcher": "^7.3 || ^8.0",
         "nyholm/psr7": "^1.8.2",
       "ext-curl": "*"
     },
