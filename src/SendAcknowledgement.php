@@ -55,7 +55,7 @@ class SendAcknowledgement
     }
     private function buildAcknowledgement(): string
     {
-        $date = date('YmdHis');
+        $date = SimClinicNow::format('YmdHis');
         $acknowledgement = "MSH|^~\&||" . $this->sendingFacId['send_fac_id'] . "|LAB|" .
             $this->receivingFacId['recv_fac_id'] . "|" . $date . "||ACK|" . rand(10000, 999999) . "|T|2.3\r" .
             "MSA|CA|" . $this->messageId['hl7Message']['controlId'];

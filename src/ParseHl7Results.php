@@ -43,7 +43,7 @@ class ParseHl7Results
                 $complete = false;
                 continue;
             }
-            $dropbox = $dir . '/quest_results_' . date('Y-m-d H:i:s') . '_' . $i . '.hl7';
+            $dropbox = $dir . '/quest_results_' . SimClinicNow::format('Y-m-d H:i:s') . '_' . $i . '.hl7';
             try {
                 $written = file_put_contents($dropbox, $hl7_message, LOCK_EX);
                 if ($written !== strlen($hl7_message)) {

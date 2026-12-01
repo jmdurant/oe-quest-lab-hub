@@ -25,6 +25,7 @@ use Juggernaut\Quest\Module\Exceptions\QuestOrderValidationException;
 use Juggernaut\Quest\Module\Exceptions\QuestHttpException;
 use Juggernaut\Quest\Module\ProcessLabOrder;
 use Juggernaut\Quest\Module\ProcessRequisitionDocument;
+use Juggernaut\Quest\Module\SimClinicNow;
 
 class HeadlessOrderService
 {
@@ -216,7 +217,7 @@ class HeadlessOrderService
             "location_id = ?";
 
         $params = [
-            $data['date_ordered'] ?? date('Y-m-d'),
+            $data['date_ordered'] ?? SimClinicNow::format('Y-m-d'),
             (int) $data['provider_id'],
             (int) $data['lab_id'],
             !empty($data['date_collected']) ? $data['date_collected'] : null,

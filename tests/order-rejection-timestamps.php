@@ -38,7 +38,7 @@ namespace Juggernaut\Quest\Module {
 }
 namespace {
     $root = getenv('QUEST_TEST_SOURCE') ?: dirname(__DIR__);
-    foreach (['Exceptions/QuestHttpException', 'Exceptions/QuestOrderValidationException',
+    foreach (['SimClinicNow', 'Exceptions/QuestHttpException', 'Exceptions/QuestOrderValidationException',
         'QuestGlobalConfig', 'PostOrder', 'ProcessLabOrder', 'Bootstrap',
         'Services/HeadlessOrderResult', 'Services/QuestDocumentService', 'Services/HeadlessOrderService'] as $file) {
         require $root . '/src/' . $file . '.php';

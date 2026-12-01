@@ -20,6 +20,7 @@ use Document;
 use OpenEMR\Common\Logging\SystemLogger;
 use Juggernaut\Quest\Module\Bootstrap;
 use Juggernaut\Quest\Module\Exceptions\QuestFileSystemException;
+use Juggernaut\Quest\Module\SimClinicNow;
 
 class QuestDocumentService
 {
@@ -54,7 +55,7 @@ class QuestDocumentService
         }
 
         $categoryId = $this->getQuestCategoryId();
-        $timestamp = date('Y-m-d-His');
+        $timestamp = SimClinicNow::format('Y-m-d-His');
         $filename = "quest_{$docType}_{$timestamp}_order_{$orderId}.pdf";
 
         $document = new Document();

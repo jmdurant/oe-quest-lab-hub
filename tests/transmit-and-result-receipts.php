@@ -19,6 +19,7 @@ namespace {
     $root = getenv('QUEST_TEST_SOURCE') ?: dirname(__DIR__);
     require $root . '/src/Exceptions/QuestHttpException.php';
     require $root . '/src/PostOrder.php';
+    require_once $root . '/src/SimClinicNow.php';
     require $root . '/src/SendAcknowledgement.php';
     require $root . '/src/ParseHl7Results.php';
     require $root . '/src/Bootstrap.php';
