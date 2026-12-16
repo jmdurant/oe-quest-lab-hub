@@ -85,12 +85,14 @@ namespace {
         $sql = preg_replace('/\s+/', ' ', trim($sql));
         if (!in_array($sql, [
             'UPDATE procedure_order SET date_transmitted = NULL WHERE procedure_order_id = ?',
-            'UPDATE procedure_order SET date_transmitted = NOW() WHERE procedure_order_id = ?',
-        ], true) || count($params) !== 1 || !isset($GLOBALS['orders'][$params[0]])) {
+            'UPDATE procedure_order SET date_transmitted = ? WHERE procedure_order_id = ?',
+        ], true) || count($params) !== substr_count($sql, '?') || !isset($GLOBALS['orders'][end($params)])) {
             throw new RuntimeException('Unexpected timestamp fixture write');
         }
         $GLOBALS['writes'][] = [$sql, $params];
-        $GLOBALS['orders'][$params[0]]['date_transmitted'] = str_contains($sql, '= NULL') ? null : 'fixture-now';
+        // The transmitted date is a bound clinic time (CLOCK-AUTHORITY), never the database clock.
+        $GLOBALS['orders'][end($params)]['date_transmitted'] = str_contains($sql, '= NULL') ? null
+            : (preg_match('/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/', (string) $params[0]) ? 'fixture-now' : 'unbound');
         return true;
     }
     function assertOneTransmission(int $id): void {
@@ -142,7 +144,8 @@ namespace {
         $result = $service->createAndTransmitOrder($data);
         check($result->getStatus() === 'transmitted' && $result->getErrors() === [], 'Accepted headless order must report transmitted');
         check($GLOBALS['orders'][100]['date_transmitted'] === 'fixture-now' && count($GLOBALS['writes']) === 1
-            && $GLOBALS['writes'][0][1] === [100], 'Accepted headless order must mark exactly its own saved row');
+            && end($GLOBALS['writes'][0][1]) === 100 && count($GLOBALS['writes'][0][1]) === 2,
+            'Accepted headless order must mark exactly its own saved row');
         assertOneTransmission(100);
         echo "PASS $checks native/headless order rejection timestamp checks\n";
     } finally {

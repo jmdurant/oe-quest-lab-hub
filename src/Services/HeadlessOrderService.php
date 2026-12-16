@@ -27,6 +27,8 @@ use Juggernaut\Quest\Module\ProcessLabOrder;
 use Juggernaut\Quest\Module\ProcessRequisitionDocument;
 use Juggernaut\Quest\Module\SimClinicNow;
 
+require_once __DIR__ . '/../SimClinicNow.php';
+
 class HeadlessOrderService
 {
     private SystemLogger $logger;
@@ -99,8 +101,8 @@ class HeadlessOrderService
 
             // 7. Mark transmitted
             sqlStatement(
-                "UPDATE procedure_order SET date_transmitted = NOW() WHERE procedure_order_id = ?",
-                [$formId]
+                "UPDATE procedure_order SET date_transmitted = ? WHERE procedure_order_id = ?",
+                [SimClinicNow::clinicSql(), $formId]
             );
 
             // 8. Build result

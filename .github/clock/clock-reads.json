@@ -15,17 +15,8 @@
    "text": "'UPDATE `background_services` SET `active` = 1, `next_run` = NOW() WHERE `name` = ?',",
    "count": 1,
    "clock": "WALL",
-   "action": "bind",
-   "reason": "reviewed: OpenEMR background_services next_run is the core scheduler timer"
-  },
-  {
-   "path": "src/Services/HeadlessOrderService.php",
-   "kind": "sql",
-   "text": "\"UPDATE procedure_order SET date_transmitted = NOW() WHERE procedure_order_id = ?\",",
-   "count": 1,
-   "clock": "CLINIC",
-   "action": "bind",
-   "reason": "reviewed: date the clinic transmitted the lab order"
+   "action": "none",
+   "reason": "reviewed: OpenEMR core background_services.next_run, which core compares with its own session clock; the module keeps core's clock for core's timer (decision 2)"
   }
  ]
 }
