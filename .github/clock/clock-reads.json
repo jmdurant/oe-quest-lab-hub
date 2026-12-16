@@ -1,0 +1,31 @@
+{
+ "_comment": "Clock-read inventory and allowlist (practice-stack docs/program/packages/CLOCK-AUTHORITY.md). clock: CLINIC | WALL | OWNER (awaiting an owner decision); action: bind (SQL clock function -> bound parameter from the clock helper), helper (read through the clinic clock helper), mark (wall read: add the simclinic-clock: real marker), ddl (column default), none. Reasons starting auto: were classified by keyword rules and are re-reviewed when the read is converted; reviewed: entries were read by hand.",
+ "scan": {
+  "include": [
+   "."
+  ],
+  "exclude": [
+   "deploy"
+  ]
+ },
+ "reads": [
+  {
+   "path": "src/BackgroundServices.php",
+   "kind": "sql",
+   "text": "'UPDATE `background_services` SET `active` = 1, `next_run` = NOW() WHERE `name` = ?',",
+   "count": 1,
+   "clock": "WALL",
+   "action": "bind",
+   "reason": "reviewed: OpenEMR background_services next_run is the core scheduler timer"
+  },
+  {
+   "path": "src/Services/HeadlessOrderService.php",
+   "kind": "sql",
+   "text": "\"UPDATE procedure_order SET date_transmitted = NOW() WHERE procedure_order_id = ?\",",
+   "count": 1,
+   "clock": "CLINIC",
+   "action": "bind",
+   "reason": "reviewed: date the clinic transmitted the lab order"
+  }
+ ]
+}
