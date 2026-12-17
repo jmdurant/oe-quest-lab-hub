@@ -16,6 +16,7 @@
 
 namespace Juggernaut\Quest\Module\Services;
 
+use Juggernaut\Quest\Module\DocumentClock;
 use Document;
 use OpenEMR\Common\Logging\SystemLogger;
 use Juggernaut\Quest\Module\Bootstrap;
@@ -58,8 +59,9 @@ class QuestDocumentService
         $timestamp = SimClinicNow::format('Y-m-d-His');
         $filename = "quest_{$docType}_{$timestamp}_order_{$orderId}.pdf";
 
+        require_once __DIR__ . '/../DocumentClock.php';
         $document = new Document();
-        $error = $document->createDocument($pid, $categoryId, $filename, 'application/pdf', $pdfBinary);
+        $error = DocumentClock::stampNew($document)->createDocument($pid, $categoryId, $filename, 'application/pdf', $pdfBinary);
 
         if (!empty($error)) {
             $this->logger->error('QuestDocumentService: failed to create document', [

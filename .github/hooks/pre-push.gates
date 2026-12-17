@@ -4,3 +4,4 @@ skip-ci-paths: .github/ src/
 # Clock reads (practice-stack docs/program/packages/CLOCK-AUTHORITY.md): clinic time through the clock helper, wall reads marked.
 gate: python3 .github/clock/clock-check.py
 nightly: python3 -B .github/hooks/test_pre_push.py
+nightly: php tests/document-clock.php
